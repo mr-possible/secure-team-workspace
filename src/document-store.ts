@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { organizations } from "./fixtures.js";
+import { openIdentityStore } from "./identity-store.js";
 
 export function openDocumentStore(path: string) {
   const database = new DatabaseSync(path);
@@ -35,6 +36,7 @@ export function openDocumentStore(path: string) {
     `);
 
     return {
+      identity: openIdentityStore(database),
       read: (organizationId: string, documentId: string) => select.get(organizationId, documentId),
       update: (organizationId: string, documentId: string, content: string) =>
         update.get(content, organizationId, documentId),
